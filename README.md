@@ -14,9 +14,9 @@
 
 <br/>
 
-<a href="https://supapongai.com/ผลหวย/"><img src="assets/view-results.svg" alt="ดูผลหวย" width="180" /></a>&nbsp;
-<a href="https://supapongai.com/lottery-api/"><img src="assets/signup-api-key.svg" alt="สมัครใช้ API KEY" width="180" /></a>&nbsp;
-<a href="#free-government-api"><img src="assets/free-api.svg" alt="เริ่มใช้ API ฟรี" width="180" /></a>
+<a href="https://supapongai.com/ผลหวย/"><img src="assets/view-results-v2.svg" height="43" alt="ดูผลหวย" width="180" /></a>&nbsp;
+<a href="https://supapongai.com/lottery-api/"><img src="assets/signup-api-key-v2.svg" height="43" alt="สมัครใช้ API KEY" width="180" /></a>&nbsp;
+<a href="#free-government-api"><img src="assets/free-api-v2.svg" height="43" alt="เริ่มใช้ API ฟรี" width="180" /></a>
 
 <br/><br/>
 
