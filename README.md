@@ -4,9 +4,14 @@
   <img src="assets/hero-sweetiess.png" alt="SupapongAI Lotto Results API — ผลหวยครบ จบใน API เดียว พร้อม SweetieSS" width="100%" />
 </a>
 
-# API ผลหวย · Lotto Results API
+# API ผลหวยรัฐบาล หวยฮานอย หวยลาว หวยยี่กี และหวยหุ้น
 
 **หวยรัฐบาล · ฮานอย · ลาว · ยี่กี · หวยหุ้น · ไทยเย็น**
+
+**SweetieSS Lottery Results API** รวมคู่มือดึงผลหวยหลายหมวดด้วย JSON สำหรับเว็บไซต์ แอป และบอต: หวยรัฐบาลไทย หวยฮานอย หวยลาว หวยยี่กี (ยีกี่) หวยหุ้น และหวยไทยเย็น พร้อมตัวอย่าง Python, Node.js และ cURL รวมถึง API scrape หวยรัฐบาลฟรีแบบรันเอง
+
+[หวยฮานอย](#hanoi-api) · [หวยลาว](#laos-api) · [หวยยี่กี](#yeekee-api) · [หวยหุ้น](#stock-api) · [หวยไทยเย็น](#thaiyen-api) · [หวยรวม](#all-lottery-api)
+
 
 [![REST API](https://img.shields.io/badge/REST-API-9874B5?style=for-the-badge)](https://supapongai.com/lottery-api/)
 [![JSON](https://img.shields.io/badge/RESPONSE-JSON-B89ACD?style=for-the-badge)](#response-example)
@@ -251,6 +256,66 @@ node examples/lotto.mjs government
 - **หวยไทยเย็น:** `/lotto/thaiyen` — รองรับการเลือกวันที่และแบ่งหน้า ตามคู่มือต้นทาง
 
 [อ่านพารามิเตอร์และรายละเอียดเพิ่มเติม](docs/api-reference.md)
+
+## 🌏 API ผลหวยแยกตามประเภท
+
+เลือกหมวดที่ต้องการจากตัวอย่างด้านล่าง ทุกคำสั่งในหัวข้อนี้ใช้คีย์ SweetieSS หมวด `lotto` ผ่าน environment variable `LOTTO_API_KEY` ส่วน API ฟรีแบบ scrape ใช้สำหรับหวยรัฐบาลตาม [คู่มือส่วนฟรี](docs/free-government-api.md)
+
+<a id="hanoi-api"></a>
+### API หวยฮานอย — Hanoi Lottery API
+
+ดึงผลหวยฮานอยผ่าน `GET /lotto/huay?type=hanoi` สำหรับนำชื่อรายการ เลข 3 ตัวบน เลข 2 ตัวล่าง และเวลาที่มีใน response ไปแสดงบนเว็บ หากต้องการรายการย่อย เช่น ฮานอยเช้า ให้ตรวจ `nameTh` และ `slug` ของข้อมูลที่ API ส่งจริง
+
+```bash
+python examples/lotto.py --category hanoi
+```
+
+<a id="laos-api"></a>
+### API หวยลาว — Laos Lottery API
+
+ดึงผลหวยลาวผ่าน `GET /lotto/huay?type=laos` แล้วแยกรายการตามชื่อและประเภทที่ตอบกลับ สำหรับความครอบคลุมลาวพัฒนา ลาวสามัคคี และลาว VIP ให้ตรวจรายการปัจจุบันกับผู้ให้บริการ ไม่ควรสมมติว่าทุกชื่อจะอยู่ในตัวกรอง `laos` เสมอ
+
+```bash
+python examples/lotto.py --category laos
+```
+
+<a id="yeekee-api"></a>
+### API หวยยี่กี / หวยยีกี่ — Yeekee Lottery API
+
+ใช้ `GET /lotto/yeekee` เพื่อขอข้อมูลหวยยี่กี ตรวจรอบ วันที่ และโครงสร้าง `data` จาก response ก่อนแสดงผล คู่มือนี้ยังไม่ได้ยืนยันจำนวนรอบหรือความครอบคลุมของทุกผู้ให้บริการยี่กี
+
+```bash
+python examples/lotto.py --category yeekee
+```
+
+<a id="stock-api"></a>
+### API หวยหุ้น — Stock Lottery Results API
+
+ใช้ `GET /lotto/stock` สำหรับข้อมูลหมวดหวยหุ้น ตรวจชื่อรายการและวันที่จากผลตอบกลับ หน้าบริการกล่าวถึงหุ้นต่างประเทศหลายตลาด แต่รายการที่ใช้งานได้จริงให้ตรวจตามแพ็กเกจและข้อมูลปัจจุบัน
+
+```bash
+python examples/lotto.py --category stock
+```
+
+<a id="thaiyen-api"></a>
+### API หวยไทยเย็น — Thai Evening Lottery API
+
+ใช้ `GET /lotto/thaiyen` เพื่อขอข้อมูลไทยเย็น พร้อมเลือกงวดด้วย `date` หรือแบ่งหน้าด้วย `limit` และ `offset` ตามคู่มือต้นทาง รายละเอียดอยู่ใน [API reference](docs/api-reference.md)
+
+```bash
+python examples/lotto.py --category thaiyen --limit 5
+```
+
+<a id="all-lottery-api"></a>
+### API หวยรวม — รวมข้อมูลหลายหมวด
+
+`GET /lotto/huay` คืนชุดหวยรวมตามที่บริการมีให้ เช่น กลุ่มฮานอย ลาว และ VIP ส่วนรัฐบาล ยี่กี หุ้น และไทยเย็นมี endpoint แยก ไม่ควรตีความว่าคำสั่งนี้ดึงทุก endpoint พร้อมกัน
+
+```bash
+python examples/lotto.py --category all
+```
+
+คำว่า “หวยรวม” หมายถึงรายการที่แหล่งข้อมูลรองรับ ไม่ใช่การรับประกันว่ามีหวยทุกชนิดทั่วโลก สำหรับหวยมาเลย์ ธกส. ออมสิน หรือหมวดอื่นที่ไม่ได้มีเส้นทางระบุในคู่มือชุดนี้ ให้ยืนยัน endpoint และสิทธิ์เข้าถึงกับ [ผู้ให้บริการ](https://supapongai.com/lottery-api/) ก่อนเชื่อมต่อ
 
 <a id="response-example"></a>
 ## ✨ ตัวอย่าง JSON ผลหวย
