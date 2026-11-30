@@ -12,7 +12,17 @@
 [![JSON](https://img.shields.io/badge/RESPONSE-JSON-B89ACD?style=for-the-badge)](#response-example)
 [![Free scraper](https://img.shields.io/badge/FREE-GOVERNMENT_SCRAPER-C59A35?style=for-the-badge)](#free-government-api)
 
-**[🌷 ดูผลหวยบนเว็บไซต์](https://supapongai.com/ผลหวย/)　·　[🔑 สมัครใช้ API](https://supapongai.com/lottery-api/)　·　[🎁 เริ่มใช้ API ฟรี](#free-government-api)**
+<br/>
+
+<a href="https://supapongai.com/lottery-api/">
+  <img src="assets/signup-api-key.svg" alt="🔑 สมัครใช้ API KEY — ดูรายละเอียดบริการและสมัครใช้งาน" width="600" />
+</a>
+
+**เชื่อมต่อผลหวยหลายหมวดด้วย SweetieSS API**
+
+[🌷 ดูผลหวยบนเว็บไซต์](https://supapongai.com/ผลหวย/)　·　[🎁 เริ่มใช้ API ฟรี](#free-government-api)
+
+<br/>
 
 <code>https://api.supapongai.com/api/v1</code>　🔑 <code>X-API-KEY · lotto</code>
 
