@@ -14,15 +14,11 @@
 
 <br/>
 
-<a href="https://supapongai.com/lottery-api/">
-  <img src="assets/signup-api-key.svg" alt="🔑 สมัครใช้ API KEY — ดูรายละเอียดบริการและสมัครใช้งาน" width="600" />
-</a>
+<a href="https://supapongai.com/ผลหวย/"><img src="assets/view-results.svg" alt="ดูผลหวย" width="180" /></a>&nbsp;
+<a href="https://supapongai.com/lottery-api/"><img src="assets/signup-api-key.svg" alt="สมัครใช้ API KEY" width="180" /></a>&nbsp;
+<a href="#free-government-api"><img src="assets/free-api.svg" alt="เริ่มใช้ API ฟรี" width="180" /></a>
 
-**เชื่อมต่อผลหวยหลายหมวดด้วย SweetieSS API**
-
-[🌷 ดูผลหวยบนเว็บไซต์](https://supapongai.com/ผลหวย/)　·　[🎁 เริ่มใช้ API ฟรี](#free-government-api)
-
-<br/>
+<br/><br/>
 
 <code>https://api.supapongai.com/api/v1</code>　🔑 <code>X-API-KEY · lotto</code>
 

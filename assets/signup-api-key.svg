@@ -1,9 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="680" height="124" viewBox="0 0 680 124" role="img" aria-labelledby="title">
-<title id="title">สมัครใช้ API KEY</title>
-<defs><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe5a1"/><stop offset=".5" stop-color="#f5bb42"/><stop offset="1" stop-color="#db9416"/></linearGradient></defs>
-<rect x="8" y="12" width="664" height="108" rx="28" fill="#59316d"/>
-<rect x="8" y="4" width="664" height="108" rx="28" fill="url(#gold)" stroke="#fff0c5" stroke-width="3"/>
-<g fill="none" stroke="#482259" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><circle cx="66" cy="49" r="13"/><path d="M76 59l20 20m-8-8 8-8m-1 16 8-8"/></g>
-<text x="337" y="73" text-anchor="middle" fill="#40204f" font-family="Tahoma, Noto Sans Thai, Arial, sans-serif" font-size="38" font-weight="700">สมัครใช้ API KEY</text>
-<path d="M590 58h35m-13-13 14 13-14 13" fill="none" stroke="#482259" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="104" viewBox="0 0 440 104" role="img" aria-labelledby="title"><title id="title">สมัครใช้ API KEY</title><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#ffe6a3"/><stop offset="1" stop-color="#edb339"/></linearGradient></defs><rect x="3" y="7" width="434" height="94" rx="20" fill="#482259" opacity=".18"/><rect x="3" y="3" width="434" height="94" rx="20" fill="url(#bg)" stroke="#edb339" stroke-width="2"/><text x="220" y="64" text-anchor="middle" fill="#482259" font-family="Tahoma, Noto Sans Thai, Arial, sans-serif" font-size="31" font-weight="700">สมัครใช้ API KEY</text></svg>
