@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="230" height="50" viewBox="0 0 230 50" role="img" aria-labelledby="title">
+  <title id="title">ดาวน์โหลดคู่มือ DOCX</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#f4f7ff"/>
+      <stop offset="1" stop-color="#ccdeff"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="4" width="228" height="45" rx="11" fill="#1e3d79" opacity=".2"/>
+  <rect x="1" y="1" width="228" height="45" rx="11" fill="url(#bg)" stroke="#9cb8ed"/>
+  <path d="M31 14v13m-5-5 5 5 5-5m-14 5v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"
+        fill="none" stroke="#234f98" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="130" y="29" text-anchor="middle" font-family="Tahoma, Noto Sans Thai, Thonburi, Arial, sans-serif" font-size="15" font-weight="700" fill="#163b79">ดาวน์โหลดคู่มือ DOCX</text>
+</svg>

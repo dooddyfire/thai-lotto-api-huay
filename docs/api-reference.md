@@ -6,7 +6,10 @@ Base URL: `https://api.supapongai.com/api/v1`
 
 Authentication: `X-API-KEY` หมวด `lotto` ทุกคำขอ
 
-[ทดลองบนเว็บ](https://app.supapongai.com/docs/lotto/index.html) · [คู่มือสำหรับ AI](../skills/lotto-api/SKILL.md)
+<a href="https://app.supapongai.com/docs/lotto/index.html"><img src="../assets/open-manual.svg" width="246" height="50" alt="เปิดคู่มือและทดลอง API ทั้ง 5 หมวด" /></a>
+<a href="https://app.supapongai.com/docs/lotto/Lotto-API-Manual.docx"><img src="../assets/download-docx.svg" width="230" height="50" alt="ดาวน์โหลดคู่มือ DOCX" /></a>
+
+[คู่มือสำหรับ AI](../skills/lotto-api/SKILL.md)
 
 ## รหัสค่ายและผลเฉพาะงวด
 

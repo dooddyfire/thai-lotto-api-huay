@@ -8,7 +8,10 @@
 
 **หวยรัฐบาล · ฮานอย · ลาว · ยี่กี · หวยหุ้น · ไทยเย็น · ผลย้อนหลัง · ปฏิทิน · เลขเด็ด**
 
-[ทดลองเรียก API ทั้ง 5 หมวด](https://app.supapongai.com/docs/lotto/index.html) · [คู่มือ Word](https://app.supapongai.com/docs/lotto/Lotto-API-Manual.docx) · [AI Skill](skills/lotto-api/SKILL.md) · [ราคาและติดต่อ](https://app.supapongai.com/docs/lotto/index.html#contact)
+<a href="https://app.supapongai.com/docs/lotto/index.html"><img src="assets/open-manual.svg" width="246" height="50" alt="เปิดคู่มือและทดลอง API ทั้ง 5 หมวด" /></a>
+<a href="https://app.supapongai.com/docs/lotto/Lotto-API-Manual.docx"><img src="assets/download-docx.svg" width="230" height="50" alt="ดาวน์โหลดคู่มือ DOCX" /></a>
+
+[AI Skill](skills/lotto-api/SKILL.md) · [ราคาและติดต่อ](https://app.supapongai.com/docs/lotto/index.html#contact)
 
 **SweetieSS Lottery Results API** รวมคู่มือดึงผลหวยหลายหมวดด้วย JSON สำหรับเว็บไซต์ แอป และบอต: หวยรัฐบาลไทย หวยฮานอย หวยลาว หวยยี่กี (ยีกี่) หวยหุ้น และหวยไทยเย็น พร้อมตัวอย่าง Python, Node.js และ cURL รวมถึง API scrape หวยรัฐบาลฟรีแบบรันเอง
 
