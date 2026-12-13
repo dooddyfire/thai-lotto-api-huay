@@ -6,7 +6,9 @@
 
 # API ผลหวยรัฐบาล หวยฮานอย หวยลาว หวยยี่กี และหวยหุ้น
 
-**หวยรัฐบาล · ฮานอย · ลาว · ยี่กี · หวยหุ้น · ไทยเย็น**
+**หวยรัฐบาล · ฮานอย · ลาว · ยี่กี · หวยหุ้น · ไทยเย็น · ผลย้อนหลัง · ปฏิทิน · เลขเด็ด**
+
+[ทดลองเรียก API ทั้ง 5 หมวด](https://app.supapongai.com/docs/lotto/index.html) · [คู่มือ Word](https://app.supapongai.com/docs/lotto/Lotto-API-Manual.docx) · [AI Skill](skills/lotto-api/SKILL.md) · [ราคาและติดต่อ](https://app.supapongai.com/docs/lotto/index.html#contact)
 
 **SweetieSS Lottery Results API** รวมคู่มือดึงผลหวยหลายหมวดด้วย JSON สำหรับเว็บไซต์ แอป และบอต: หวยรัฐบาลไทย หวยฮานอย หวยลาว หวยยี่กี (ยีกี่) หวยหุ้น และหวยไทยเย็น พร้อมตัวอย่าง Python, Node.js และ cURL รวมถึง API scrape หวยรัฐบาลฟรีแบบรันเอง
 
@@ -44,6 +46,10 @@
 <p><code>GET /lotto/yeekee</code><br/>หวยยี่กี</p>
 <p><code>GET /lotto/stock</code><br/>หวยหุ้น</p>
 <p><code>GET /lotto/thaiyen</code><br/>หวยไทยเย็น</p>
+<p><code>GET /lotto/history/types</code><br/>รหัสค่ายย้อนหลัง</p>
+<p><code>GET /lotto/history</code><br/>ผลหวยย้อนหลัง</p>
+<p><code>GET /lotto/schedule?year=2569</code><br/>ปฏิทินหวยรัฐบาล</p>
+<p><code>GET /lotto/lucky-numbers</code><br/>เลขเด็ดจากข่าว</p>
 </td>
 <td width="52%" valign="top">
 <h3>🐍 Python</h3>
@@ -221,7 +227,7 @@ for item in payload.get("data", []):
     print(item.get("nameTh"), item.get("top3"), item.get("bottom2"))
 ```
 
-[ดูตัวอย่าง Python ครบทุกหมวด](examples/lotto.py) — เลือก `all`, `government`, `hanoi`, `laos`, `yeekee`, `stock` หรือ `thaiyen`
+[ดูตัวอย่าง Python ครบทุกหมวด](examples/lotto.py) — เลือก `all`, `government`, `hanoi`, `laos`, `yeekee`, `stock` และ `thaiyen` รวมถึงหมวดเพิ่มเติมในตาราง Endpoint ด้านล่าง
 
 ```bash
 python examples/lotto.py --category government
@@ -256,6 +262,32 @@ node examples/lotto.mjs government
 - **หวยไทยเย็น:** `/lotto/thaiyen` — รองรับการเลือกวันที่และแบ่งหน้า ตามคู่มือต้นทาง
 
 [อ่านพารามิเตอร์และรายละเอียดเพิ่มเติม](docs/api-reference.md)
+
+### รหัสค่าย ผลรายงวด ปฏิทิน และเลขเด็ด
+
+| ต้องการข้อมูล | GET | ตัวเลือกใน Python และ Node.js |
+|---|---|---|
+| รายชื่อค่ายและช่วงข้อมูลย้อนหลัง | `/lotto/history/types` | `types` |
+| รายชื่อค่ายหวยรวม | `/lotto/huay/types` | `huay-types` |
+| ผลฮานอยปกติรายค่าย | `/lotto/huay/xsktvnnormal` | `provider --slug xsktvnnormal` |
+| หวยรัฐบาลงวดเดียว | `/lotto?date=2026-12-01` | `government --date 2026-12-01` |
+| ลาวสตาร์ย้อนหลัง | `/lotto/history?slug=laostar&limit=10&offset=0` | `history --slug laostar --limit 10 --offset 0` |
+| ปฏิทินหวยรัฐบาล | `/lotto/schedule?year=2569` | `schedule --year 2569` |
+| เลขเด็ดจากบทความ | `/lotto/lucky-numbers` | `lucky` |
+
+ตั้งค่า `LOTTO_API_KEY` ก่อนรัน เลือกใช้ Python หรือ Node.js ได้ทุกเส้น โดยใช้ตัวเลือกชุดเดียวกันหลังชื่อหมวด
+
+```bash
+python examples/lotto.py --category types
+python examples/lotto.py --category history --slug laostar --date-from 2026-12-01 --date-to 2026-12-12
+python examples/lotto.py --category schedule --year 2569
+node examples/lotto.mjs huay-types
+node examples/lotto.mjs provider --slug xsktvnnormal
+node examples/lotto.mjs history --kind stock --limit 10
+node examples/lotto.mjs lucky
+```
+
+ดู [พารามิเตอร์และวิธีอ่าน JSON](docs/api-reference.md) หรือ [ดาวน์โหลด AI Skill](https://app.supapongai.com/docs/lotto/lotto-api-skill.zip)
 
 ## 🌏 API ผลหวยแยกตามประเภท
 
@@ -358,7 +390,7 @@ python examples/lotto.py --category all
 - **429:** เรียกเกินโควตาต่อวัน ให้ตรวจแพ็กเกจและลดจำนวนคำขอ
 - **503:** บริการยังไม่พร้อม ให้จัดการข้อความแจ้งผู้ใช้และลองใหม่อย่างเหมาะสม
 
-ตัวอย่าง client กำหนด timeout ตรวจ HTTP status และตรวจ `success=false` แต่ยังไม่ได้ทดสอบกับ API Key จริง โควตา ความถี่อัปเดต และความครอบคลุมย้อนหลังให้ยืนยันกับผู้ให้บริการก่อนใช้งานจริง
+ตัวอย่าง client ตรวจ HTTP status และกำหนด timeout เมื่อไม่พบผลให้ตรวจวันที่และรหัสค่ายก่อนเรียกซ้ำ
 
 <a id="faq"></a>
 ## 💬 คำถามที่พบบ่อย
@@ -377,7 +409,7 @@ python examples/lotto.py --category all
 
 ### รองรับผลหวยย้อนหลังไหม?
 
-คู่มือระบุพารามิเตอร์ย้อนหลังของ `/lotto/thaiyen` ได้แก่ `date`, `date_from`, `date_to`, `limit` และ `offset` ส่วนช่วงข้อมูลและการเรียกย้อนหลังของหมวดอื่นควรตรวจ API Docs ล่าสุด ไม่ใช้พารามิเตอร์ของไทยเย็นกับทุกหมวดโดยอัตโนมัติ
+รองรับผ่าน `GET /lotto/history` ใช้ `GET /lotto/history/types` ตรวจรหัสและช่วงงวดที่มีของแต่ละค่าย ยี่กีแยกตามเวลาที่พบผล
 
 ### ใช้กับ WordPress, LINE หรือ Discord ได้ไหม?
 
